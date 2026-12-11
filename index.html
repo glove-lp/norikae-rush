@@ -370,6 +370,7 @@ button{-webkit-tap-highlight-color:transparent}
 .howto-mini{position:absolute;left:auto;right:14px;top:50px;z-index:8;width:31px;height:31px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:#08284f;color:#fff;font-size:17px;font-weight:1000;box-shadow:0 4px 0 rgba(8,40,79,.18);padding:0;line-height:1}
 .howto-mini:hover{transform:translateY(-1px)}.howto-mini:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(8,40,79,.18)}
 .rush-card .howto-mini{background:#ef3340}.battle-mode-card .howto-mini{background:#6941c6}
+.noritsugi-mode-card{background:linear-gradient(145deg,#eafaf3,#fff)!important;border-color:#7fd3ae!important}.noritsugi-ribbon{background:#dff6ec;color:#0b7a4e}.noritsugi-start{width:100%;border:0!important;border-radius:13px!important;color:#fff;background:linear-gradient(#14ad6f,#0b8f5a)!important;box-shadow:0 6px 0 #076b43!important}.noritsugi-start span{float:right}
 .howto-overlay{position:fixed;inset:0;z-index:20050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,28,56,.72);backdrop-filter:blur(5px)}
 .howto-overlay.open{display:flex}.howto-panel{max-height:calc(100dvh - 36px);overflow-y:auto;position:relative;width:min(440px,94vw);background:linear-gradient(180deg,#f5fbff,#fff);border:3px solid #fff;border-radius:26px;box-shadow:0 24px 70px rgba(3,16,30,.35);animation:howtoPop .18s ease-out}
 @keyframes howtoPop{from{transform:scale(.92) translateY(12px);opacity:0}to{transform:none;opacity:1}}
@@ -424,6 +425,12 @@ button{-webkit-tap-highlight-color:transparent}
               <h3>バトルモード</h3>
               <p>20秒・5点先取。相手より先に最速ルートを見抜こう。</p>
               <button class="primary battle-start" onclick="startBattle()">⚡ BATTLE START <span>→</span></button>
+            </div>
+            <div class="playtype-card game-mode-card noritsugi-mode-card">
+              <div class="mode-icon">🚃</div><div class="mode-ribbon noritsugi-ribbon">NEW</div>
+              <h3>東京乗り継ぎモード</h3>
+              <p>「何線で行く？」を二択で答えて駅から駅へ。持ち時間20秒、10駅たどり着けばクリア。</p>
+              <button class="primary noritsugi-start" onclick="location.href='noritsugi.html'">🚉 乗り継ぎSTART <span>→</span></button>
             </div>
           </div>
 
