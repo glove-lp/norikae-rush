@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>乗り換えRUSH 東京乗り継ぎモード</title>
-<meta name="claude:search" content="東京の乗り換えクイズゲーム「乗り換えRUSH」の東京乗り継ぎモード。バスタ新宿から出発し、運転席から見た分岐線路を前に「何線で行く？」を二択で選んで駅から駅へ乗り継ぐ。持ち時間20秒、正解で5秒回復、間違えると遠回りした分数だけ秒数が減り、10駅たどり着けばクリア。キャラクターのりかえくんが案内する。">
+<meta name="claude:search" content="東京の乗り換えクイズゲーム「乗り換えRUSH」の東京乗り継ぎモード。首都圏のランダムな駅から出発し、運転席から見た分岐線路を前に「何線で行く？」を二択で選んで、首都圏（東京・横浜・大宮・千葉）の駅から駅へ乗り継ぐ。持ち時間20秒、正解で5秒回復、間違えると5秒減り、10駅たどり着けばクリア。キャラクターのりかえくんが案内する。">
 <link rel="canonical" href="https://norikae-rush.jp/noritsugi.html">
 <meta name="description" content="乗り換えRUSHの東京乗り継ぎモード。「何線で行く？」を二択で答えて駅から駅へ。持ち時間20秒で10駅たどり着けばクリア。">
 <meta property="og:type" content="website">
@@ -358,7 +358,7 @@
     <div class="howto">
       <h2>あそびかた</h2>
       <ol>
-        <li><span class="n">1</span><span>新宿駅から出発！ 「◯◯駅→△△駅」が出たら<b>「何線で行く？」</b>を左右のカードから選ぶ。</span></li>
+        <li><span class="n">1</span><span>首都圏のどこかの駅から出発！ 「◯◯駅→△△駅」が出たら<b>「何線で行く？」</b>を左右のカードから選ぶ。</span></li>
         <li><span class="n">2</span><span>持ち時間は<b>20秒</b>。正解で<b>+5秒</b>（20秒まで）。間違えると<b>−5秒</b>。</span></li>
         <li><span class="n">3</span><span>正解して<b>10駅たどり着けば</b>クリア！ 0秒になったら終了。時間は選んでいる間だけ減る。</span></li>
       </ol>
@@ -699,6 +699,82 @@ var ICONS=(function(){
     '<rect x="86" y="62" width="28" height="12" rx="4" fill="#9fd7ff" stroke-width="4"/>'+
     '<rect x="82" y="100" width="36" height="14" rx="4" fill="#9fd7ff" stroke-width="4"/>'+
     '<path d="M90 120l20 20M110 120l-20 20M86 146l28 22M114 146l-28 22" stroke-width="2.5"/>'));
+
+  I["大宮"]=svg(sky('#e6f3e0')+g(
+    '<path d="M46 146h108l-10 22H56z" fill="#8a5a3c"/>'+
+    '<path d="M100 146c-4-18 4-30 0-46-4-14-16-18-14-30" fill="none" stroke="#6b4a2f" stroke-width="10"/>'+
+    '<path d="M100 146c-4-18 4-30 0-46-4-14-16-18-14-30" fill="none" stroke-width="2"/>'+
+    '<ellipse cx="60" cy="96" rx="30" ry="16" fill="#3f8f4e"/><ellipse cx="136" cy="80" rx="34" ry="17" fill="#3f8f4e"/><ellipse cx="88" cy="56" rx="30" ry="15" fill="#4fa35d"/>')+
+    '<path d="M50 152h100" stroke="#c9905f" stroke-width="3"/>');
+  I["浦和"]=svg(sky()+'<rect y="140" width="200" height="60" fill="#7cc46f"/><path d="M0 150h200" stroke="#fff" stroke-width="3" opacity=".7"/>'+g(
+    '<circle cx="100" cy="96" r="56" fill="'+W+'"/>'+
+    '<path d="M100 76l19 14-7 22H88l-7-22z" fill="'+O+'" stroke-width="3"/>'+
+    '<path d="M100 76V44M119 90l30-10M112 112l18 26M88 112l-18 26M81 90l-30-10" stroke-width="3"/>'+
+    '<path d="M100 40l-14 8M100 40l14 8M152 82l-4 14M48 82l4 14M132 142l-16 2M68 142l16 2" stroke-width="3"/>'));
+  I["赤羽"]=svg(sky('#ffe7c2')+g(
+    '<path d="M100 22v130" stroke="#c9905f" stroke-width="6"/>'+
+    '<path d="M100 22v130" stroke-width="2"/>'+
+    '<path d="M84 42h32l-16 26z" fill="#f2d18a"/>'+
+    '<circle cx="100" cy="88" r="18" fill="'+W+'"/><circle cx="100" cy="88" r="7" fill="'+Y+'" stroke-width="3"/>'+
+    '<rect x="82" y="112" width="36" height="28" rx="6" fill="#c08a52"/>'+
+    '<path d="M40 170h120" stroke-width="5"/><path d="M48 170c0-20 12-28 52-28s52 8 52 28" fill="#f0b46a" stroke-width="4" opacity=".0"/>')+
+    '<g fill="#f6e2b6" stroke="'+O+'" stroke-width="3"><ellipse cx="44" cy="152" rx="20" ry="10"/><ellipse cx="156" cy="152" rx="20" ry="10"/></g>');
+  I["北千住"]=svg(sky('#f3e6d0')+g(
+    '<path d="M20 60h160" stroke-width="8" stroke="#6b4a2f"/>'+
+    '<path d="M30 64h44v86H30zM78 64h44v86H78zM126 64h44v86h-44z" fill="#1f4e8c"/>'+
+    '<path d="M52 64v-4M100 64v-4M148 64v-4" stroke-width="3"/>')+
+    '<text x="52" y="120" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="serif">宿</text>'+
+    '<text x="100" y="120" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="serif">場</text>'+
+    '<text x="148" y="120" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="serif">町</text>');
+  I["千葉"]=svg(sky()+cloud(40,150,.9)+cloud(160,170,.8)+g(
+    '<path d="M0 46h200" stroke-width="12" stroke="#9aa6b5"/><path d="M0 46h200" stroke-width="2"/>'+
+    '<path d="M70 52v20M130 52v20" stroke-width="6"/>'+
+    '<rect x="36" y="72" width="128" height="62" rx="18" fill="'+W+'"/>'+
+    '<path d="M36 112h128" stroke="#1e5bc6" stroke-width="8"/>'+
+    '<path d="M50 84h26v16H50zM86 84h26v16H86zM122 84h28v16h-28z" fill="#9fd7ff" stroke-width="3"/>'));
+  I["錦糸町"]=svg(sky('#e5e0ff')+g(
+    '<rect x="40" y="86" width="120" height="76" rx="6" fill="#2b3a55"/>'+
+    '<path d="M40 64l112-24 6 22-112 24z" fill="#2b3a55"/>'+
+    '<path d="M58 60l12 18M84 54l12 18M110 48l12 18M136 42l12 18" stroke="#fff" stroke-width="6"/>'+
+    '<path d="M58 100h84M58 118h60M58 136h72" stroke="#fff" stroke-width="5"/>')+
+    '<circle cx="46" cy="66" r="5" fill="'+Y+'" stroke="'+O+'" stroke-width="3"/>');
+  I["船橋"]=svg(sky()+cloud(46,40,.8)+'<rect y="132" width="200" height="68" fill="#5bb4e6"/>'+
+    '<path d="M0 144q12-6 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#fff" stroke-width="3"/>'+g(
+    '<path d="M98 30v94" stroke-width="5"/>'+
+    '<path d="M102 36c26 12 40 40 40 78h-40z" fill="'+W+'"/>'+
+    '<path d="M94 44c-18 14-28 36-28 70h28z" fill="'+R+'"/>'+
+    '<path d="M40 128h124l-18 28H58z" fill="#8a5a3c"/>'));
+  I["西船橋"]=svg(sky()+'<rect y="0" width="200" height="200" fill="#e9eef5"/>'+g(
+    '<path d="M10 70h180M10 130h180" stroke="#9aa6b5" stroke-width="18"/>'+
+    '<path d="M70 10v180M130 10v180" stroke="#9aa6b5" stroke-width="18"/>'+
+    '<path d="M10 64h180M10 76h180M10 124h180M10 136h180M64 10v180M76 10v180M124 10v180M136 10v180" stroke-width="3"/>'+
+    '<circle cx="100" cy="100" r="26" fill="'+Y+'"/>'+
+    '<path d="M88 94h22l-6-6M112 106H90l6 6" fill="none" stroke-width="4"/>'));
+  I["川崎"]=svg('<rect width="200" height="200" fill="#26305e"/>'+'<g fill="#fff"><circle cx="28" cy="26" r="2"/><circle cx="170" cy="20" r="2"/><circle cx="120" cy="34" r="1.5"/></g>'+'<rect y="164" width="200" height="36" fill="#1b2347"/>'+g(
+    '<path d="M30 164V70h18v94M150 164V56h16v108" fill="#4b5aa8"/>'+
+    '<path d="M60 164v-50l30 16v-16l30 16v-16l30 16v34z" fill="#3c4a8a"/>'+
+    '<path d="M40 46q10-10 0-20M158 34q10-10 0-20" fill="none" stroke="#c7d2ff" stroke-width="4"/>')+
+    '<g fill="'+Y+'"><circle cx="39" cy="90" r="3"/><circle cx="39" cy="120" r="3"/><circle cx="158" cy="80" r="3"/><circle cx="158" cy="110" r="3"/><rect x="72" y="140" width="8" height="6"/><rect x="102" y="140" width="8" height="6"/><rect x="132" y="140" width="8" height="6"/></g>');
+  I["武蔵小杉"]=svg(sky()+cloud(40,36,.8)+g(
+    '<rect x="40" y="56" width="40" height="110" fill="#eef4fb"/><rect x="88" y="30" width="44" height="136" fill="#dbe7f3"/><rect x="140" y="70" width="36" height="96" fill="#eef4fb"/>'+
+    '<path d="M10 166h180" stroke-width="5"/>')+
+    '<g fill="#9fd7ff">'+[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="94" y="'+(40+i*15)+'" width="32" height="7"/>'}).join('')+
+    [0,1,2,3,4,5].map(function(i){return '<rect x="46" y="'+(66+i*16)+'" width="28" height="7"/>'}).join('')+
+    [0,1,2,3,4].map(function(i){return '<rect x="146" y="'+(80+i*16)+'" width="24" height="7"/>'}).join('')+'</g>');
+  I["新横浜"]=svg(sky('#ffe7c2')+g(
+    '<path d="M30 96h140c0 40-30 64-70 64S30 136 30 96z" fill="'+R+'"/>'+
+    '<path d="M34 96h132" stroke-width="6"/>'+
+    '<path d="M60 96c10-10 30-12 40-4s30 6 44 0" fill="#f6d07a" stroke-width="3"/>'+
+    '<circle cx="76" cy="88" r="10" fill="#fff" stroke-width="3"/><circle cx="76" cy="88" r="4" fill="'+Y+'" stroke="none"/>'+
+    '<path d="M120 40 92 92M140 44l-36 50" stroke="#c9905f" stroke-width="6"/>'+
+    '<path d="M60 120l16 8 16-8 16 8 16-8 16 8" fill="none" stroke="#fff" stroke-width="4"/>')+
+    '<path d="M60 70q6-12 0-24M100 66q6-12 0-24" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>');
+  I["みなとみらい"]=svg(sky()+cloud(40,30,.7)+'<rect y="150" width="200" height="50" fill="#5bb4e6"/>'+g(
+    '<path d="M100 92 78 166M100 92l22 74" stroke-width="6"/>'+
+    '<circle cx="100" cy="92" r="62" fill="none" stroke-width="6"/>'+
+    '<path d="M100 30v124M38 92h124M56 48l88 88M144 48l-88 88" stroke-width="2.5"/>'+
+    '<circle cx="100" cy="92" r="10" fill="'+Y+'"/>')+
+    '<g fill="'+R+'" stroke="'+O+'" stroke-width="2.5"><circle cx="100" cy="30" r="7"/><circle cx="162" cy="92" r="7"/><circle cx="38" cy="92" r="7"/><circle cx="144" cy="48" r="7"/><circle cx="56" cy="48" r="7"/><circle cx="144" cy="136" r="7"/><circle cx="56" cy="136" r="7"/></g>');
   return I;
 })();
 </script>
@@ -718,7 +794,10 @@ var ICONS=(function(){
     TX:{n:"つくばエクスプレス",c:"#2e3192",m:"TX"}, TS:{n:"東武スカイツリーライン",c:"#0f6cc3",m:"TS"},
     KK:{n:"京急線",c:"#e5171f",m:"KK"}, MO:{n:"山手線＋モノレール（浜松町で乗り換え）",c:"#80c241",m:"MO"},
     MM:{n:"みなとみらい線",c:"#09357f",m:"MM"}, N:{n:"南北線",c:"#00ac9b",m:"N"}, TY:{n:"東急東横線",c:"#da0442",m:"TY"},
-    JA:{n:"埼京線",c:"#00ac9a",m:"JA"}, JE:{n:"京葉線",c:"#c9252f",m:"JE"}, T:{n:"東西線",c:"#009bbf",m:"T"}
+    JA:{n:"埼京線",c:"#00ac9a",m:"JA"}, JE:{n:"京葉線",c:"#c9252f",m:"JE"}, T:{n:"東西線",c:"#009bbf",m:"T"},
+    JS:{n:"湘南新宿ライン",c:"#e21f26",m:"JS"}, JU:{n:"上野東京ライン",c:"#f68b1e",m:"JU"}, JUu:{n:"宇都宮線",c:"#f68b1e",m:"JU"}, JJ:{n:"常磐線",c:"#00b261",m:"JJ"}, JO:{n:"総武線 快速",c:"#0074be",m:"JO"},
+    JM:{n:"武蔵野線",c:"#f15a22",m:"JM"}, JN:{n:"南武線",c:"#ffd400",m:"JN"}, YB:{n:"ブルーライン（横浜市営地下鉄）",c:"#0067c0",m:"B"},
+    SH:{n:"東海道新幹線",c:"#1e5bc6",m:"新"}
   };
   // 駅と駅のつながり（どちら向きでも同じ）。ok=確実に速い方 / ng=遅い方（分は目安）
   // 駅と駅のつながり（どちら向きでも同じ）。ok=速い線 / ng=遅い線（分）か、そもそも行かない線（null）
@@ -732,7 +811,18 @@ var ICONS=(function(){
     ["三軒茶屋","渋谷","DT",5,"IN",null],["渋谷","表参道","G",2,"IN",null],["渋谷","下北沢","IN",5,"G",null],
     ["新宿","吉祥寺","JC",15,"JB",23],["吉祥寺","下北沢","IN",16,"JCO",27],
     ["新宿","六本木","E",10,"MH",22],["六本木","麻布十番","E",2,"H",null],["麻布十番","赤羽橋","E",2,"N",null],["銀座","六本木","H",8,"G",null],
-    ["秋葉原","浅草","TX",4,"HG",15],["秋葉原","上野","JY",4,"JB",null],["上野","浅草","G",5,"H",null],["浅草","とうきょうスカイツリー","TS",3,"G",null]
+    ["秋葉原","浅草","TX",4,"HG",15],["秋葉原","上野","JY",4,"JB",null],["上野","浅草","G",5,"H",null],["浅草","とうきょうスカイツリー","TS",3,"G",null],
+    // 埼玉方面
+    ["東京","大宮","JU",35,"JK",55],["上野","大宮","JUu",26,"JK",42],["新宿","大宮","JS",30,"JC",null],["池袋","大宮","JS",22,"M",null],
+    ["大宮","浦和","JUu",7,"JA",null],["赤羽","浦和","JUu",9,"JA",null],["新宿","赤羽","JA",15,"JC",null],["上野","赤羽","JK",13,"G",null],
+    ["上野","北千住","JJ",11,"JK",null],
+    // 千葉方面
+    ["東京","千葉","JO",40,"JE",null],["錦糸町","千葉","JO",30,"JB",45],["秋葉原","錦糸町","JB",6,"JY",null],["錦糸町","船橋","JO",15,"JB",25],
+    ["船橋","千葉","JO",13,"JB",20],["西船橋","舞浜","JM",10,"T",null],["西船橋","船橋","JB",3,"T",null],
+    // 神奈川方面
+    ["品川","川崎","JT",9,"TY",null],["川崎","横浜","JT",8,"JN",null],["川崎","武蔵小杉","JN",13,"KK",null],["渋谷","武蔵小杉","TY",13,"DT",null],
+    ["武蔵小杉","横浜","TY",15,"JN",null],["新横浜","横浜","YB",11,"MM",null],["品川","新横浜","SH",11,"JK",null],["東京","新横浜","SH",18,"JT",null],
+    ["横浜","みなとみらい","MM",3,"JK",null]
   ];
   var PENALTY=5;
   // 駅を象徴するもの
@@ -741,7 +831,9 @@ var ICONS=(function(){
     "羽田空港":["✈️","空の玄関"],"元町・中華街":["🥟","中華街"],"舞浜":["🎢","ベイエリアのリゾート"],"渋谷":["🐕","ハチ公"],
     "池袋":["🦉","いけふくろう"],"下北沢":["👕","古着の街"],"豪徳寺":["🐱","招き猫"],"三軒茶屋":["🚃","世田谷線"],"表参道":["🌳","ケヤキ並木"],
     "吉祥寺":["🦢","井の頭公園"],"六本木":["🌃","ヒルズの夜景"],"麻布十番":["🐟","たい焼き"],"赤羽橋":["🗼","東京タワー"],
-    "浅草":["🏮","雷門"],"とうきょうスカイツリー":["🌆","東京スカイツリー"]};
+    "浅草":["🏮","雷門"],"大宮":["🌳","盆栽村"],"浦和":["⚽","サッカーの街"],"赤羽":["🍢","おでん"],"北千住":["🏮","宿場町"],
+    "千葉":["🚝","懸垂モノレール"],"錦糸町":["🎬","映画館の街"],"船橋":["⛵","船橋漁港"],"西船橋":["🔀","乗り換えの要所"],
+    "川崎":["🏭","工場夜景"],"武蔵小杉":["🏙️","タワーマンション"],"新横浜":["🍜","ラーメン"],"みなとみらい":["🎡","観覧車"],"とうきょうスカイツリー":["🌆","東京スカイツリー"]};
   var MAXT=20,BONUS=5,GOAL=10;
   window.NORITSUGI={EDGES:EDGES,LN:LN,STN:STN,MAXT:MAXT,BONUS:BONUS,GOAL:GOAL,PENALTY:PENALTY};
   var $=function(id){return document.getElementById(id)};
@@ -789,7 +881,7 @@ var ICONS=(function(){
   introOverlay.addEventListener("click",advanceIntro);
 
   function startGame(){
-    at="新宿";prev=null;used={};left=MAXT;streak=0;bestStreak=0;answers=0;lost=0;history=[];
+    var all=Object.keys(STN);at=all[Math.floor(Math.random()*all.length)];prev=null;used={};left=MAXT;streak=0;bestStreak=0;answers=0;lost=0;history=[];
     startScreen.classList.add("hidden");resultScreen.classList.add("hidden");gameScreen.classList.remove("hidden");window.scrollTo(0,0);
     drawStreak();loadLeg();
   }
@@ -843,7 +935,7 @@ var ICONS=(function(){
     correctSide=options[0][0]===g.ok?0:1;answered=false;
     $("qRoute").innerHTML=esc(g.f)+'駅<span class="arrow">→</span>'+esc(g.t)+'駅';
     $("hint").textContent="カードをタップしてレバーを倒そう";$("hint").style.visibility="visible";
-    bubble.textContent=answers===0?"新宿駅から"+g.t+"へ。何線で行く？":g.f+"駅に到着！ 次は"+g.t+"へ！";setFace("un");
+    bubble.textContent=answers===0?g.f+"駅から"+g.t+"へ。何線で行く？":g.f+"駅に到着！ 次は"+g.t+"へ！";setFace("un");
     cards.forEach(function(card,i){card.className="card";card.disabled=false;card.innerHTML=cardHTML(options[i][0],g.t,i);
       card.setAttribute("aria-label",(i===0?"左":"右")+"："+LN[options[i][0]].n)});
     signals.forEach(function(sg,i){sg.className="signal "+(i?"right":"left")});
