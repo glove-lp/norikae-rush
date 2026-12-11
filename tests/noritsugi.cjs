@@ -36,13 +36,14 @@ test('東京乗り継ぎモード',async t=>{
       await page.close();
     });
 
-    await t.test('route data is consistent and connected',async()=>{
+    await t.test('route data is consistent, connected and every station has an illustration',async()=>{
       const page=await browser.newPage();await page.goto(url+'/noritsugi.html');
       const r=await page.evaluate(()=>{
         const {EDGES,LN,STN}=window.NORITSUGI,bad=[],adj={};
         for(const e of EDGES){
           const [a,b,ok,okMin,ng,ngMin]=e;
           if(!STN[a]||!STN[b])bad.push('station '+a+'-'+b);
+          if(!window.ICONS[a]||!window.ICONS[b])bad.push('icon '+a+'-'+b);
           if(!LN[ok]||!LN[ng])bad.push('line '+ok+'/'+ng);
           if(ok===ng)bad.push('same line '+a+'-'+b);
           if(ngMin!==null&&!(ngMin>okMin))bad.push('not slower '+a+'-'+b);
