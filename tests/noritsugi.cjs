@@ -30,8 +30,29 @@ test('東京乗り継ぎモード',async t=>{
       const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto(url);
       await page.click('.noritsugi-start');
-      await page.waitForURL(/noritsugi\.html$/);
+      await page.waitForURL(/noritsugi\.html(\?go=1)?$/);
       assert.equal(await page.title(),'乗り換えRUSH 東京乗り継ぎモード');
+      // トップの「出発進行！」からはスタート画面を飛ばしてすぐ1問目へ
+      await page.waitForSelector('#legOverlay.show');
+      assert.equal(await page.locator('#startScreen').isVisible(),false);
+      assert.deepEqual(errors,[]);
+      await page.close();
+    });
+
+    await t.test('top page leads with the mode; other modes are secondary',async()=>{
+      const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(url);
+      const start=await page.locator('.noritsugi-start').boundingBox();
+      assert(start.y+start.height<=844,'start button is above the fold on a phone');
+      assert.equal(await page.locator('.tp-mode-btn').count(),3);
+      assert.equal(await page.locator('#tpDiff').isVisible(),false);
+      await page.click('.tp-mode-normal .tp-mode-btn');
+      assert.equal(await page.locator('#tpDiff .mode-btn').count(),3);
+      assert.equal(await page.locator('#tpDiff').isVisible(),true);
+      await page.evaluate(()=>localStorage.setItem('noritsugiBest','7'));await page.reload();
+      assert.equal(await page.locator('#homeNoriBest').textContent(),'7駅');
+      await page.click('#tpDiff .mode-btn.beginner').catch(async()=>{await page.click('.tp-mode-normal .tp-mode-btn');await page.click('#tpDiff .mode-btn.beginner')});
+      await page.waitForSelector('#game.active');
       assert.deepEqual(errors,[]);
       await page.close();
     });

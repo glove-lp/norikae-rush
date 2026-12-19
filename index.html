@@ -370,7 +370,7 @@ button{-webkit-tap-highlight-color:transparent}
 .howto-mini{position:absolute;left:auto;right:14px;top:50px;z-index:8;width:31px;height:31px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:#08284f;color:#fff;font-size:17px;font-weight:1000;box-shadow:0 4px 0 rgba(8,40,79,.18);padding:0;line-height:1}
 .howto-mini:hover{transform:translateY(-1px)}.howto-mini:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(8,40,79,.18)}
 .rush-card .howto-mini{background:#ef3340}.battle-mode-card .howto-mini{background:#6941c6}
-.noritsugi-mode-card{background:linear-gradient(145deg,#eafaf3,#fff)!important;border-color:#7fd3ae!important}.noritsugi-ribbon{background:#dff6ec;color:#0b7a4e}.noritsugi-start{width:100%;border:0!important;border-radius:13px!important;color:#fff;background:linear-gradient(#14ad6f,#0b8f5a)!important;box-shadow:0 6px 0 #076b43!important}.noritsugi-start span{float:right}
+.noritsugi-mode-card{background:linear-gradient(145deg,#eafaf3,#fff)!important;border-color:#7fd3ae!important}.noritsugi-ribbon{background:#dff6ec;color:#0b7a4e}
 .howto-overlay{position:fixed;inset:0;z-index:20050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,28,56,.72);backdrop-filter:blur(5px)}
 .howto-overlay.open{display:flex}.howto-panel{max-height:calc(100dvh - 36px);overflow-y:auto;position:relative;width:min(440px,94vw);background:linear-gradient(180deg,#f5fbff,#fff);border:3px solid #fff;border-radius:26px;box-shadow:0 24px 70px rgba(3,16,30,.35);animation:howtoPop .18s ease-out}
 @keyframes howtoPop{from{transform:scale(.92) translateY(12px);opacity:0}to{transform:none;opacity:1}}
@@ -380,73 +380,234 @@ button{-webkit-tap-highlight-color:transparent}
 .howto-goal{margin:10px 0 3px;padding:12px 14px;border-radius:15px;text-align:center;background:#fff6d7;border:1px solid #f4d16d;color:#7a4d00;font-size:13px;font-weight:1000}.howto-ok{width:100%;margin-top:13px;border:0;border-radius:14px;padding:13px;background:#ef3340;color:#fff;font-weight:1000;box-shadow:0 5px 0 #b91c29}.howto-ok:active{transform:translateY(3px);box-shadow:0 2px 0 #b91c29}
 @media(max-width:760px){.howto-mini{left:auto;right:10px;top:48px;width:29px;height:29px}.howto-panel{border-radius:22px}.howto-head{padding-top:19px}.howto-body{padding:14px}.howto-rule{padding:10px 8px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style id="top-v2">
+/* ===== TOP v2: 東京乗り継ぎモード主役のタイトル画面 ===== */
+body:has(#home.active){background:#9fd3f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E")}
+#home .tp{--n:#102f52;--r:#e8323e;--y:#ffc928;--sky:#cfeaff;--ink:#102f52;
+  position:relative;max-width:500px;margin:0 auto;padding:12px 14px 22px;overflow:hidden;
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#7fc4f2 0%,#bfe3ff 34%,#e9f6ff 62%,#fff7e3 100%);
+  border:3px solid var(--n);border-radius:26px;box-shadow:0 8px 0 var(--n)}
+#home .tp>*{position:relative;z-index:1}
+#home .tp-sky{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+#home .tp-ray{position:absolute;left:50%;top:330px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#ffffff38 0 9deg,transparent 9deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 0 22%,transparent 60%);mask:radial-gradient(circle,#000 0 22%,transparent 60%);
+  animation:tpSpin 40s linear infinite}
+@keyframes tpSpin{to{transform:rotate(360deg)}}
+
+/* HUD */
+#home .tp-hud{display:flex;align-items:stretch;justify-content:space-between;gap:8px}
+#home .tp-rank{width:auto;margin:0;padding:4px 12px 4px 4px;gap:8px;border-radius:999px;background:var(--n);
+  border:2px solid #fff;box-shadow:0 3px 0 rgba(16,47,82,.35);justify-content:flex-start}
+#home .tp-rank .home-rank-letter{width:34px;height:34px;font-size:19px;box-shadow:inset 0 0 0 3px var(--y)}
+#home .tp-rank .home-rating-copy small{font-size:8px;letter-spacing:.14em;line-height:1}
+#home .tp-rank .home-rating-copy strong{font-size:15px;line-height:1.1}
+#home .tp-rank .home-rating-copy span{display:block;font-size:8.5px;line-height:1.1}
+#home .tp-nbest{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;background:#fff;
+  border:2px solid var(--n);border-radius:14px;padding:3px 11px;box-shadow:0 3px 0 var(--n);line-height:1.1}
+#home .tp-nbest small{font-size:9px;font-weight:800;color:#5b7b9d;letter-spacing:.04em}
+#home .tp-nbest strong{font-size:17px;font-weight:800;color:var(--r);font-variant-numeric:tabular-nums}
+
+/* ロゴ */
+#home .tp-title{text-align:center;margin:12px 0 0}
+#home .tp .home-kicker{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.32em;color:#fff;background:var(--n);
+  padding:3px 10px 3px 13px;border-radius:4px;transform:skewX(-8deg);margin:0}
+#home .tp .home-logo{margin:4px 0 0;font-size:clamp(36px,11.6vw,58px);font-weight:800;line-height:1.05;white-space:nowrap;letter-spacing:-.01em;color:var(--n);
+  -webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 6px 0 var(--n);cursor:pointer;user-select:none}
+#home .tp .home-logo span{color:var(--r);font-style:italic;margin-left:.04em;text-shadow:0 6px 0 var(--n),4px 2px 0 var(--y)}
+
+/* ヒーロー */
+#home .tp-hero{position:relative;height:clamp(250px,72vw,330px);margin:6px -14px 0}
+#home .tp-skyline{position:absolute;left:0;right:0;bottom:30px;width:100%;height:70px;fill:#9cc8ea;opacity:.75}
+#home .tp-kun-frame{position:absolute;left:50%;bottom:22px;width:min(330px,82%);aspect-ratio:535/437;transform:translateX(-50%);
+  border-radius:50% 50% 28px 28px / 58% 58% 28px 28px;overflow:hidden;background:#fff;border:4px solid var(--n);box-shadow:0 7px 0 var(--n)}
+#home .tp-kun{display:block;width:100%;height:100%;object-fit:cover;animation:tpBob 1.8s ease-in-out infinite alternate}
+@keyframes tpBob{from{transform:scale(1.02)}to{transform:scale(1.06) translateY(-3px)}}
+#home .tp-bubble{position:absolute;right:12px;top:4px;z-index:3;background:#fff;border:3px solid var(--n);border-radius:16px;
+  padding:7px 11px;font-size:13px;font-weight:800;line-height:1.3;text-align:center;box-shadow:0 4px 0 var(--n);transform:rotate(3deg)}
+#home .tp-bubble b{color:var(--r)}
+#home .tp-bubble::after{content:"";position:absolute;left:18px;bottom:-11px;width:16px;height:16px;background:#fff;
+  border-right:3px solid var(--n);border-bottom:3px solid var(--n);transform:rotate(35deg) skewX(10deg)}
+#home .tp-sticker{position:absolute;left:14px;top:10px;z-index:3;width:70px;height:70px;display:grid;place-content:center;text-align:center;
+  font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--n);line-height:1;background:var(--y);
+  clip-path:polygon(50% 0,61% 13%,77% 6%,80% 23%,96% 26%,90% 42%,100% 55%,86% 64%,89% 81%,72% 81%,63% 96%,50% 87%,37% 96%,28% 81%,11% 81%,14% 64%,0 55%,10% 42%,4% 26%,20% 23%,23% 6%,39% 13%);
+  transform:rotate(-12deg);animation:tpPulse 1.2s ease-in-out infinite}
+#home .tp-sticker b{display:block;font-size:20px;letter-spacing:.02em;color:var(--r)}
+@keyframes tpPulse{50%{transform:rotate(-12deg) scale(1.08)}}
+#home .tp-rail{position:absolute;left:0;right:0;bottom:8px;height:12px;border-top:4px solid var(--n);border-bottom:4px solid var(--n);
+  background:repeating-linear-gradient(90deg,#8a6b46 0 16px,transparent 16px 30px)}
+#home .tp-hero .home-train-art{display:none}
+
+/* メインモード */
+#home .tp-main{margin-top:6px}
+#home .tp-sign{display:flex;background:var(--n);border-radius:14px;overflow:hidden;border:3px solid var(--n);box-shadow:0 4px 0 rgba(16,47,82,.3)}
+#home .tp-sign-stripe{display:flex;flex-direction:column;width:12px;flex:0 0 12px}
+#home .tp-sign-stripe i{flex:1}
+#home .tp-sign-stripe i:nth-child(1){background:#80c241}#home .tp-sign-stripe i:nth-child(2){background:var(--r)}
+#home .tp-sign-stripe i:nth-child(3){background:#2b7de0}#home .tp-sign-stripe i:nth-child(4){background:var(--y)}
+#home .tp-sign-body{flex:1;padding:8px 12px 10px;color:#fff;text-align:left}
+#home .tp-sign-body small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.3em;color:var(--y)}
+#home .tp-sign-body strong{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;letter-spacing:.04em;line-height:1.2}
+#home .tp-rules{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+#home .tp-rules li{font-size:11.5px;font-weight:800;background:#ffffff1f;border:1px solid #ffffff40;border-radius:6px;padding:2px 7px;white-space:nowrap}
+#home .tp-rules b{color:var(--y)}
+
+#home .tp-start{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0 0;
+  min-height:84px;padding:10px 16px 12px;text-decoration:none;color:#fff;overflow:hidden;
+  background:linear-gradient(180deg,#ff5662 0%,var(--r) 52%,#cf1f2c 52%,#d82432 100%);
+  border:4px solid var(--n);border-radius:22px;box-shadow:0 8px 0 var(--n);transition:transform .07s,box-shadow .07s}
+#home .tp-start::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,#ffffff80,transparent);
+  transform:skewX(-20deg);animation:tpShine 2.6s ease-in-out infinite}
+@keyframes tpShine{0%,55%{left:-40%}100%{left:130%}}
+#home .tp-start:active{transform:translateY(6px);box-shadow:0 2px 0 var(--n)}
+#home .tp-start-main{font-size:clamp(30px,9vw,38px);font-weight:800;letter-spacing:.08em;line-height:1.05;
+  -webkit-text-stroke:5px var(--n);paint-order:stroke fill;text-shadow:0 3px 0 var(--n)}
+#home .tp-start-sub{margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.2em;color:#ffe6a3;animation:tpBlink 1.1s steps(2) infinite}
+@keyframes tpBlink{50%{opacity:.35}}
+#home .tp-howto{display:block;width:max-content;margin:12px auto 0;font-size:13px;font-weight:800;color:var(--n);text-decoration:none;
+  padding:6px 10px;border-bottom:2px dashed #7d99b5}
+
+/* その他のモード（サブ） */
+#home .tp-others{margin-top:20px}
+#home .tp-others-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#5b7b9d}
+#home .tp-others-title::before,#home .tp-others-title::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#9db9d4 0 6px,transparent 6px 10px)}
+#home .tp-mode-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#home .tp-mode{position:relative}
+#home .tp-mode-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;height:100%;min-height:104px;margin:0;padding:10px 4px 9px;
+  background:#fff;color:var(--n);border:2.5px solid var(--n);border-radius:14px;box-shadow:0 4px 0 var(--n);font:inherit;cursor:pointer;
+  transition:transform .07s,box-shadow .07s}
+#home .tp-mode-btn:active,#home .tp-mode-btn[aria-expanded="true"]{transform:translateY(3px);box-shadow:0 1px 0 var(--n)}
+#home .tp-mode-btn[aria-expanded="true"]{background:#eaf4ff}
+#home .tp-num{display:grid;place-items:center;width:38px;height:38px;border:5px solid var(--c);border-radius:9px;background:#fff;
+  font-size:8.5px;font-weight:800;line-height:.95;color:var(--n);margin-bottom:3px}
+#home .tp-num b{display:block;font-size:14px;color:var(--n)}
+#home .tp-mode-btn strong{font-size:clamp(13px,4vw,15px);font-weight:800;line-height:1.2;white-space:nowrap}
+#home .tp-mode-btn small{font-size:10px;font-weight:700;color:#6b87a3;line-height:1.25}
+#home .tp-q{position:absolute;top:-6px;right:-4px;left:auto;width:22px;height:22px;min-width:0;padding:0;border-radius:50%;
+  font-size:12px;font-weight:800;line-height:1;background:var(--y);color:var(--n);border:2px solid var(--n);box-shadow:none;z-index:2}
+#home .tp-diff{margin-top:10px;padding:10px;background:#eaf4ff;border:2px solid var(--n);border-radius:14px}
+#home .tp-diff[hidden]{display:none}
+#home .tp-diff-label{display:block;font-size:11px;font-weight:800;color:#5b7b9d;margin:0 0 7px;text-align:center}
+#home .tp-diff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#home .tp-diff .mode-btn{margin:0;min-height:62px;padding:6px 2px;border-radius:12px;border:2.5px solid var(--n)!important;background:#fff!important;color:var(--n)!important;
+  box-shadow:0 4px 0 var(--n)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit}
+#home .tp-diff .mode-btn b{font-size:11px;color:#f0a400}
+#home .tp-diff .mode-btn strong{font-size:15px;font-weight:800}
+#home .tp-diff .mode-btn span{font-size:10px;font-weight:700;color:#6b87a3}
+
+/* 記録 */
+#home .tp-records{margin:18px 0 0!important;padding:10px 10px 11px!important;background:#ffffffc7!important;border:2px solid #bcd8f2!important;border-radius:14px!important}
+#home .tp-records .best-title{font-size:10.5px;font-weight:800;letter-spacing:.24em;color:#5b7b9d;text-align:center;margin:0 0 7px}
+#home .tp-records .best-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#home .tp-records .best-item{min-width:0;padding:6px 3px;text-align:center;background:#fff;border:1.5px solid #d7e9f8;border-radius:10px!important;box-shadow:none}
+#home .tp-records .bmode{font-size:10px;font-weight:800;color:#7d99b5}
+#home .tp-records .bscore{font-size:13px;font-weight:800;color:var(--n);white-space:nowrap;overflow:visible}
+#home .tp-records .rush-best{background:#fff8e1!important}
+#home .tp-about{margin:14px 0 0!important;font-size:10.5px!important;color:#7d99b5!important}
+@media(max-width:370px){#home .tp-records .best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .tp-mode-btn small{font-size:9px}}
+@media(min-width:601px){#home .tp{margin-top:8px;padding:16px 22px 26px}#home .tp-hero{margin:6px -22px 0}}
+@media(prefers-reduced-motion:reduce){#home .tp-ray,#home .tp-kun,#home .tp-sticker,#home .tp-start::before,#home .tp-start-sub{animation:none}}
+</style>
 </head>
 <body>
 <div id="correctNow" class="correct-now">正解！</div>
 <div class="wrap">
     <section id="home" class="screen active">
-      <div class="home-game-shell">
-        <div class="home-sky-deco home-cloud c1">☁</div><div class="home-sky-deco home-cloud c2">☁</div>
-        <div class="home-kicker">TOKYO TRANSFER GAME</div>
-        <div class="home-logo">乗り換え<span>RUSH</span></div>
-        <div class="home-copy">東京を、最速で駆け抜けろ。</div>
-        <div class="home-battle-rating"><div id="homeBattleRank" class="home-rank-letter">C</div><div class="home-rating-copy"><small>BATTLE RATING</small><strong id="homeBattleRating">800</strong><span id="homeBattleNext">Bランクまであと200</span></div></div>
-        <div class="home-train-stage">
-          <div class="home-city">🏢　🏙️　🗼　🏢　🏙️</div>
-          <img id="homeTrainArt" class="home-train-art" alt="乗り換えRUSHの赤い電車">
-          <div class="home-rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="home-platform-sign"><span>START</span><strong>東京移動力を測定</strong></div>
+      <div class="tp">
+        <div class="tp-sky" aria-hidden="true"><i class="tp-ray"></i></div>
+
+        <header class="tp-hud">
+          <div class="home-battle-rating tp-rank" title="バトルモードのレーティング">
+            <div id="homeBattleRank" class="home-rank-letter">C</div>
+            <div class="home-rating-copy"><small>BATTLE</small><strong id="homeBattleRating">800</strong><span id="homeBattleNext">Bランクまであと200</span></div>
+          </div>
+          <div class="tp-nbest"><small>乗り継ぎ最高</small><strong id="homeNoriBest">—</strong></div>
+        </header>
+
+        <div class="tp-title">
+          <div class="home-kicker">TOKYO TRANSFER GAME</div>
+          <h1 class="home-logo">乗り換え<span>RUSH</span></h1>
         </div>
 
-        <div class="home-card game-menu-card">
-          <div class="game-menu-title"><span>🎮</span> MODE SELECT <small>プレイモードを選択</small></div>
-          <div class="playtype-grid">
-            <div class="playtype-card normal-card game-mode-card">
-              <button class="howto-mini" type="button" aria-label="通常モードの遊び方" onclick="openHowTo('normal')">?</button>
-              <div class="mode-icon">🚉</div><div class="mode-ribbon">5 QUESTIONS</div>
-              <h3>通常モード</h3>
-              <p>1問20秒・全5問。結果からあなたの「東京偏差値」を判定。</p>
-              <div class="mode-grid compact-mode-grid">
-                <button class="mode-btn beginner" onclick="startGame('beginner')"><b>★</b><strong>初級</strong><span>乗換1回</span></button>
-                <button class="mode-btn intermediate" onclick="startGame('intermediate')"><b>★★</b><strong>中級</strong><span>乗換2回</span></button>
-                <button class="mode-btn extreme" onclick="startGame('extreme')"><b>★★★</b><strong>上級</strong><span>乗換3回〜</span></button>
-              </div>
-            </div>
-            <div class="playtype-card rush-card game-mode-card rush-glow">
-              <button class="howto-mini" type="button" aria-label="ラッシュモードの遊び方" onclick="openHowTo('rush')">?</button>
-              <div class="mode-icon">🔥</div><div class="mode-ribbon rush-ribbon">ENDLESS</div>
-              <h3>ラッシュモード</h3>
-              <p>間違えるまで連続挑戦。100問連続正解で「乗り換えRUSH MASTER」認定。</p>
-              <button class="primary rush-start" onclick="startRush()">🚃 RUSH START <span>→</span></button>
-            </div>
-            <div class="playtype-card game-mode-card battle-mode-card">
-              <button class="howto-mini" type="button" aria-label="バトルモードの遊び方" onclick="openHowTo('battle')">?</button>
-              <div class="mode-icon">⚔️</div><div class="mode-ribbon battle-ribbon">1 ON 1</div>
-              <h3>バトルモード</h3>
-              <p>20秒・5点先取。相手より先に最速ルートを見抜こう。</p>
-              <button class="primary battle-start" onclick="startBattle()">⚡ BATTLE START <span>→</span></button>
-            </div>
-            <div class="playtype-card game-mode-card noritsugi-mode-card">
-              <div class="mode-icon">🚃</div><div class="mode-ribbon noritsugi-ribbon">NEW</div>
-              <h3>東京乗り継ぎモード</h3>
-              <p>「何線で行く？」を二択で答えて駅から駅へ。持ち時間20秒、10駅たどり着けばクリア。</p>
-              <button class="primary noritsugi-start" onclick="location.href='noritsugi.html'">🚉 乗り継ぎSTART <span>→</span></button>
+        <div class="tp-hero">
+          <svg class="tp-skyline" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V62h18V48h14v14h10V36h20v26h8V54h16v8h12V30h6V14h4v16h6v32h10V44h22v18h8V50h12v12h14V26h18v36h10V46h16v16h12V40h10v-8h8v8h10v22h14V52h18v10h12V38h22v24h16V56h12v34z"/></svg>
+          <div class="tp-kun-frame">
+            <img class="tp-kun" src="assets/norikaekun-hero.webp" width="535" height="437" alt="線路の先を指さすのりかえくん">
+          </div>
+          <div class="tp-bubble">何線で行く？<br><b>二択</b>で駅から駅へ！</div>
+          <div class="tp-sticker" aria-hidden="true"><b>NEW</b>MODE</div>
+          <div class="tp-rail" aria-hidden="true"></div>
+          <img id="homeTrainArt" class="home-train-art" alt="" aria-hidden="true">
+        </div>
+
+        <div class="tp-main">
+          <div class="tp-sign">
+            <div class="tp-sign-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="tp-sign-body">
+              <small>MAIN MODE</small>
+              <strong>東京乗り継ぎモード</strong>
+              <ul class="tp-rules">
+                <li><b>2択</b>で線を選ぶ</li>
+                <li>持ち時間<b>20秒</b></li>
+                <li><b>10駅</b>でクリア</li>
+              </ul>
             </div>
           </div>
+          <a class="tp-start noritsugi-start" href="noritsugi.html?go=1">
+            <span class="tp-start-main">出発進行！</span>
+            <span class="tp-start-sub">タップしてスタート</span>
+          </a>
+          <a class="tp-howto" href="noritsugi.html">あそびかたを見る ›</a>
+        </div>
 
-          <div class="home-dashboard">
-            <div class="best-box game-record-box">
-              <div class="best-title">🏆 BEST RECORD</div>
-              <div class="best-grid">
-                <div class="best-item"><div class="bmode">初級</div><div id="best-beginner" class="bscore">—</div></div>
-                <div class="best-item"><div class="bmode">中級</div><div id="best-intermediate" class="bscore">—</div></div>
-                <div class="best-item"><div class="bmode">上級</div><div id="best-extreme" class="bscore">—</div></div>
-                <div class="best-item rush-best"><div class="bmode">RUSH</div><div id="best-rush" class="bscore">0問</div></div>
-              </div>
+        <section class="tp-others" aria-labelledby="tpOthersTitle">
+          <h2 id="tpOthersTitle" class="tp-others-title"><span>その他のモード</span></h2>
+          <div class="tp-mode-row">
+            <div class="tp-mode tp-mode-normal">
+              <button class="tp-mode-btn" type="button" aria-expanded="false" aria-controls="tpDiff" onclick="toggleTopDifficulty(this)">
+                <span class="tp-num" style="--c:#2f72e9"><b>N</b>01</span>
+                <strong>通常</strong><small>全5問・偏差値</small>
+              </button>
+              <button class="howto-mini tp-q" type="button" aria-label="通常モードの遊び方" onclick="openHowTo('normal')">?</button>
             </div>
+            <div class="tp-mode tp-mode-rush">
+              <button class="tp-mode-btn" type="button" onclick="startRush()">
+                <span class="tp-num" style="--c:#ef3340"><b>R</b>02</span>
+                <strong>ラッシュ</strong><small>何問続く？</small>
+              </button>
+              <button class="howto-mini tp-q" type="button" aria-label="ラッシュモードの遊び方" onclick="openHowTo('rush')">?</button>
+            </div>
+            <div class="tp-mode tp-mode-battle">
+              <button class="tp-mode-btn" type="button" onclick="startBattle()">
+                <span class="tp-num" style="--c:#7a4fd8"><b>B</b>03</span>
+                <strong>バトル</strong><small>1対1・5点先取</small>
+              </button>
+              <button class="howto-mini tp-q" type="button" aria-label="バトルモードの遊び方" onclick="openHowTo('battle')">?</button>
+            </div>
+          </div>
+          <div id="tpDiff" class="tp-diff" hidden>
+            <span class="tp-diff-label">通常モードの難易度</span>
+            <div class="tp-diff-grid">
+              <button class="mode-btn beginner" type="button" onclick="startGame('beginner')"><b>★</b><strong>初級</strong><span>乗換1回</span></button>
+              <button class="mode-btn intermediate" type="button" onclick="startGame('intermediate')"><b>★★</b><strong>中級</strong><span>乗換2回</span></button>
+              <button class="mode-btn extreme" type="button" onclick="startGame('extreme')"><b>★★★</b><strong>上級</strong><span>乗換3回〜</span></button>
+            </div>
+          </div>
+        </section>
+
+        <div class="best-box game-record-box tp-records">
+          <div class="best-title">BEST RECORD</div>
+          <div class="best-grid">
+            <div class="best-item"><div class="bmode">初級</div><div id="best-beginner" class="bscore">—</div></div>
+            <div class="best-item"><div class="bmode">中級</div><div id="best-intermediate" class="bscore">—</div></div>
+            <div class="best-item"><div class="bmode">上級</div><div id="best-extreme" class="bscore">—</div></div>
+            <div class="best-item rush-best"><div class="bmode">RUSH</div><div id="best-rush" class="bscore">0問</div></div>
           </div>
         </div>
-        <p class="home-about" style="margin:18px 0 6px;text-align:center;font-size:11px;color:#98a2b3;line-height:1.6">乗り換えラッシュ（乗り換えRUSH）は、東京の最速乗り換えルートを当てるクイズゲームです。</p>
+        <p class="home-about tp-about">乗り換えラッシュ（乗り換えRUSH）は、東京の最速乗り換えルートを当てるクイズゲームです。</p>
       </div>
     </section>
 
@@ -1704,6 +1865,10 @@ function syncGameTrainArt(){
   if(h&&!h.src)h.src=src; if(f&&!f.src)f.src=src;
 }
 function updateFinalStationMessage(text){const el=document.getElementById('finalStationMessage');if(el)el.textContent=text||'チャレンジ完了！';}
+function toggleTopDifficulty(btn){const p=document.getElementById('tpDiff');if(!p)return;const open=p.hidden;p.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)p.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function renderNoritsugiBest(){const el=document.getElementById('homeNoriBest');if(!el)return;let b=0;try{b=Number(localStorage.getItem('noritsugiBest'))||0}catch(e){}el.textContent=b?(b>=10?'CLEAR':b+'駅'):'—';}
+document.addEventListener("DOMContentLoaded", renderNoritsugiBest);
+window.addEventListener("pageshow", renderNoritsugiBest);
 document.addEventListener("DOMContentLoaded", ()=>{syncGameTrainArt();renderHomeBests();renderProfile();});
 
 </script>
