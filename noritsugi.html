@@ -1020,6 +1020,7 @@ var ICONS=(function(){
     showBest();$("copied").textContent="";if(win){sndOk();setTimeout(sndOk,220)}
   }
   $("startBtn").addEventListener("click",function(){sndLever();startGame()});
+  if(/[?&]go=1(&|$)/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}startGame()}
   $("retryBtn").addEventListener("click",function(){sndLever();startGame()});
   $("homeBtn").addEventListener("click",function(){resultScreen.classList.add("hidden");startScreen.classList.remove("hidden");window.scrollTo(0,0)});
   $("copyBtn").addEventListener("click",function(){
